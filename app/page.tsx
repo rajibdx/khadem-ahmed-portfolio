@@ -1,42 +1,13 @@
 import Link from "next/link";
 import Script from "next/script";
-import { ArrowRight, Download, ShieldCheck } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import { achievements, profile } from "@/lib/portfolio-data";
-import { ConversationButton } from "@/components/public/conversation-button";
+import { HomeHero } from "@/components/public/home-hero";
 
 export default function Home() {
   return (
     <>
-      <section className="relative overflow-hidden border-b" style={{ borderColor: "var(--line)" }}>
-        <div
-          data-aifx="aurora-flow"
-          data-aifx-colors="#17e8a8,#2fc3f2,#9a6cf8"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 opacity-30"
-        />
-        <div className="container-shell relative z-10 grid min-h-[680px] items-center gap-12 py-16 lg:grid-cols-[1.25fr_.75fr]">
-          <div>
-            <p className="section-kicker">Executive Profile · Dhaka, Bangladesh</p>
-            <h1 className="heading mt-5 max-w-4xl text-5xl leading-[1.02] font-semibold sm:text-6xl lg:text-7xl">
-              Risk leadership.<br /><span style={{ color: "var(--accent)" }}>Built for trust.</span>
-            </h1>
-            <p className="mt-7 max-w-2xl text-lg leading-8" style={{ color: "var(--muted)" }}>{profile.tagline}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/cv" className="inline-flex h-12 items-center gap-2 rounded-full bg-emerald-500 px-6 text-sm font-extrabold text-slate-950 transition hover:bg-emerald-400"><Download size={18} /> View CV</Link>
-              <ConversationButton href="/contact">Start a conversation</ConversationButton>
-            </div>
-          </div>
-          <div className="surface relative mx-auto aspect-[4/5] w-full max-w-[390px] overflow-hidden rounded-[32px] p-5">
-            <div className="grid h-full place-items-center rounded-[24px] border" style={{ borderColor: "var(--line)", background: "linear-gradient(145deg, rgba(16,185,129,.12), transparent)" }}>
-              <div className="text-center">
-                <div className="mx-auto grid h-32 w-32 place-items-center rounded-full border-8 border-emerald-500/20 bg-emerald-500 text-5xl font-black text-slate-950">KA</div>
-                <p className="heading mt-6 text-2xl font-semibold">{profile.name}</p>
-                <p className="mt-2 text-sm" style={{ color: "var(--muted)" }}>Risk · Audit · Compliance</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeHero initialProfile={profile} />
       <section className="border-b" style={{ borderColor: "var(--line)" }}>
         <div className="container-shell grid grid-cols-2 divide-x divide-[var(--line)] py-8 md:grid-cols-4">
           {[["15+", "Years of experience"], ["4,500+", "People led"], ["3", "Core sectors"], ["20+", "Organizations audited"]].map(([value, label]) => (

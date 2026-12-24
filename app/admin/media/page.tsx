@@ -27,6 +27,19 @@ export default function MediaAdmin() {
     return () => { active = false; };
   }, []);
 
+  async function setProfileImage(name: string) {
+    setMessage("");
+    try {
+      const supabase = createClient();
+      const { data } = supabase.storage.from("portfolio-media").getPublicUrl(name);
+      const { error } = await supabase.from("profiles").update({ photo_url: data.publicUrl }).eq("id", 1).select("id").single();
+      if (error) throw error;
+      setMessage("Profile photo updated. Refresh the public homepage to see it.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "The profile photo could not be saved.");
+    }
+  }
+
   async function upload(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     if (!file) return;
@@ -36,10 +49,8 @@ export default function MediaAdmin() {
       const path = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "-")}`;
       const { error } = await supabase.storage.from("portfolio-media").upload(path, file, { upsert: false });
       if (error) throw error;
-      const { data } = supabase.storage.from("portfolio-media").getPublicUrl(path);
-      await supabase.from("profiles").update({ photo_url: data.publicUrl }).eq("id", 1);
+      await setProfileImage(path);
       await load();
-      setMessage("Uploaded and linked as the profile photo.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Unable to upload.");
     }
@@ -73,7 +84,7 @@ export default function MediaAdmin() {
             <article key={file.name} className="overflow-hidden rounded-xl border" style={{ borderColor: "var(--line)" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={url} alt={file.name} className="h-40 w-full object-cover" />
-              <div className="flex items-center justify-between gap-3 p-3"><p className="truncate text-xs">{file.name}</p><button type="button" onClick={() => remove(file.name)} className="text-xs font-bold text-red-500">Delete</button></div>
+              <div className="flex items-center justify-between gap-3 p-3"><p className="truncate text-xs">{file.name}</p><div className="flex shrink-0 gap-3"><button type="button" onClick={() => setProfileImage(file.name)} className="text-xs font-bold text-emerald-500">Set as profile photo</button><button type="button" onClick={() => remove(file.name)} className="text-xs font-bold text-red-500">Delete</button></div></div>
             </article>
           );
         })}
