@@ -60,7 +60,7 @@ export function HomeHero({ initialProfile }: { initialProfile: Profile }) {
           </div>
           {loadError && <p role="status" className="mt-3 text-xs text-amber-500">{loadError} Showing saved portfolio content.</p>}
         </div>
-        <div className="surface relative mx-auto aspect-[4/5] w-full max-w-[390px] overflow-hidden rounded-[32px] p-5">
+        <div className="hero-photo-card surface relative mx-auto aspect-[4/5] w-full max-w-[390px] overflow-hidden rounded-[32px] p-5">
           <div className="relative h-full overflow-hidden rounded-[24px] border" style={{ borderColor: "var(--line)", background: "linear-gradient(145deg, rgba(16,185,129,.12), transparent)" }}>
             {profile.photo_url ? (
               <>
